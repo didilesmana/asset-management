@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core'
 
 export const users = sqliteTable('users', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -6,21 +6,21 @@ export const users = sqliteTable('users', {
   email: text('email').notNull().unique(),
   department: text('department'),
   location: text('location'),
-  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
-});
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date())
+})
 
 export const categories = sqliteTable('categories', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
-  type: text('type').notNull(), // 'asset', 'accessory', 'consumable', 'component'
-});
+  type: text('type').notNull() // 'asset', 'accessory', 'consumable', 'component'
+})
 
 export const statusLabels = sqliteTable('status_labels', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   name: text('name').notNull(),
   color: text('color').notNull().$default(() => '#000000'),
-  type: text('type').notNull(), // 'deployable', 'pending', 'archived', 'broken'
-});
+  type: text('type').notNull() // 'deployable', 'pending', 'archived', 'broken'
+})
 
 export const assets = sqliteTable('assets', {
   id: integer('id').primaryKey({ autoIncrement: true }),
@@ -33,5 +33,5 @@ export const assets = sqliteTable('assets', {
   location: text('location'),
   checkedOutToUserId: integer('checked_out_to_user_id').references(() => users.id),
   checkedOutAt: integer('checked_out_at', { mode: 'timestamp' }),
-  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
-});
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date())
+})
